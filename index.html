@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Torneio Monotype</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f0f1a,#1b1b2f);
+color:white;
+text-align:center;
+margin:0;
+}
+
+h1{
+color:gold;
+font-size:42px;
+margin-top:30px;
+text-shadow:0 0 15px gold;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+padding:30px;
+}
+
+.round{
+background:#1e1e33;
+padding:20px;
+border-radius:12px;
+width:230px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.round h2{
+color:#ffd700;
+margin-bottom:10px;
+}
+
+.match{
+background:#2a2a45;
+padding:10px;
+margin:12px 0;
+border-radius:8px;
+transition:0.2s;
+}
+
+.match:hover{
+transform:scale(1.03);
+box-shadow:0 0 8px rgba(255,215,0,0.4);
+}
+
+input{
+width:92%;
+margin:4px;
+padding:7px;
+border-radius:6px;
+border:none;
+text-align:center;
+background:#111;
+color:white;
+}
+
+input:focus{
+outline:2px solid gold;
+}
+
+button{
+margin:15px;
+padding:12px 25px;
+font-size:16px;
+background:gold;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#ffea00;
+transform:scale(1.05);
+}
+
+.podium{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.place{
+padding:20px;
+border-radius:12px;
+width:180px;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.first{
+background:linear-gradient(180deg,#FFD700,#B8860B);
+color:black;
+}
+
+.second{
+background:linear-gradient(180deg,#C0C0C0,#888);
+color:black;
+}
+
+.third{
+background:linear-gradient(180deg,#cd7f32,#8b4513);
+}
+
+.place h3{
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏆 Torneio Pokémon Monotype</h1>
+
+<div class="container">
+
+<div class="round">
+<h2>Oitavas</h2>
+
+<div class="match"><input id="o1a"><input id="o1b"></div>
+<div class="match"><input id="o2a"><input id="o2b"></div>
+<div class="match"><input id="o3a"><input id="o3b"></div>
+<div class="match"><input id="o4a"><input id="o4b"></div>
+<div class="match"><input id="o5a"><input id="o5b"></div>
+<div class="match"><input id="o6a"><input id="o6b"></div>
+<div class="match"><input id="o7a"><input id="o7b"></div>
+<div class="match"><input id="o8a"><input id="o8b"></div>
+
+</div>
+
+
+<div class="round">
+<h2>Quartas</h2>
+
+<div class="match"><input id="q1a"><input id="q1b"></div>
+<div class="match"><input id="q2a"><input id="q2b"></div>
+<div class="match"><input id="q3a"><input id="q3b"></div>
+<div class="match"><input id="q4a"><input id="q4b"></div>
+
+</div>
+
+
+<div class="round">
+<h2>Semifinal</h2>
+
+<div class="match"><input id="s1a"><input id="s1b"></div>
+<div class="match"><input id="s2a"><input id="s2b"></div>
+
+</div>
+
+
+<div class="round">
+<h2>Final</h2>
+
+<div class="match">
+<input id="f1" placeholder="Campeão">
+<input id="f2" placeholder="Vice">
+</div>
+
+<h3>3º Lugar</h3>
+
+<div class="match">
+<input id="t3a">
+<input id="t3b">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="podium">
+
+<div class="place second">
+<h3>🥈 2º Lugar</h3>
+<input id="top2">
+</div>
+
+<div class="place first">
+<h3>🏆 Campeão</h3>
+<input id="top1">
+</div>
+
+<div class="place third">
+<h3>🥉 3º Lugar</h3>
+<input id="top3">
+</div>
+
+</div>
+
+<button onclick="save()">Salvar</button>
+<button onclick="reset()">Resetar</button>
+
+<script>
+
+function save(){
+document.querySelectorAll("input").forEach(i=>{
+localStorage.setItem(i.id,i.value)
+})
+alert("Salvo!")
+}
+
+function load(){
+document.querySelectorAll("input").forEach(i=>{
+let v=localStorage.getItem(i.id)
+if(v){i.value=v}
+})
+}
+
+function reset(){
+localStorage.clear()
+location.reload()
+}
+
+load()
+
+</script>
+
+</body>
+</html>
